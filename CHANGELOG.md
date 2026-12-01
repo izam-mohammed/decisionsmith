@@ -6,6 +6,12 @@
   FastAPI + Uvicorn): `POST /v1/decide`, a Jev-compatible `POST /v1/systemone`, `POST /v1/label`, `GET /v1/status`,
   `GET /health`, Prometheus `GET /metrics` and OpenAPI docs; optional bearer key from `DECISIONSMITH_API_KEY`, body
   and text size limits, JSON errors with a fix. See docs/serve.md.
+- **Data and RAG integrations**, each its own extra, tested offline against pinned versions: pandas
+  (`df.ds.decide("text", x)`), Polars (`decide_expr`), Hugging Face datasets (`dataset.map(ds_map(x))`, and
+  `"hf:<dataset>[:<split>]"` as training and evaluation data), DuckDB (`ds_decide`, `ds_confidence`, `ds_is_true`
+  SQL functions), Spark (`pandas_udf` factory), Dask (`decide` over partitions), Ray Data (`Decide` for
+  `map_batches`), Chroma and Qdrant (decision tags at ingest, relevance filters after retrieval). Every helper adds
+  a column per field plus `<field>_confidence` and `<field>_source`, batched.
 - **`llm decide` works again with pluggy 1.7.** pluggy now finds hooks with `inspect.getattr_static`, which
   skipped the lazily built `register_commands` hook, so the command silently went missing. The hook is a plain
   function again; importing the plugin still never imports llm or click.
