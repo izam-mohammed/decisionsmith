@@ -27,7 +27,9 @@ litellm = ["litellm>=1.70"]
 langchain = ["langchain-core>=1.0"]
 llamaindex = ["llama-index-core>=0.12"]
 dspy = ["dspy>=3.0"]
-semantic-kernel = ["semantic-kernel>=1.0"]
+# semantic-kernel caps pydantic < 2.14, which litellm needs on Python 3.15: without the marker the lock falls
+# back to semantic-kernel 1.8.0 there.
+semantic-kernel = ["semantic-kernel>=1.0; python_version < '3.15'"]
 autogen = ["autogen-core>=0.4"]
 smolagents = ["smolagents>=1.0"]
 haystack = ["haystack-ai>=2.0"]
