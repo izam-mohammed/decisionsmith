@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- **The `semantic-kernel` extra installs nothing on Python 3.15** until Semantic Kernel lifts its `pydantic<2.14`
+  cap, so the lock no longer falls back to Semantic Kernel 1.8.0 there.
 - **`decisionsmith serve models/<name>-vN`** and **`decisionsmith.serve.app(path_or_harness)`** (new `[serve]` extra:
   FastAPI + Uvicorn): `POST /v1/decide`, a Jev-compatible `POST /v1/systemone`, `POST /v1/label`, `GET /v1/status`,
   `GET /health`, Prometheus `GET /metrics` and OpenAPI docs; optional bearer key from `DECISIONSMITH_API_KEY`, body
