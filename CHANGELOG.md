@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **`decisionsmith serve models/<name>-vN`** and **`decisionsmith.serve.app(path_or_harness)`** (new `[serve]` extra:
+  FastAPI + Uvicorn): `POST /v1/decide`, a Jev-compatible `POST /v1/systemone`, `POST /v1/label`, `GET /v1/status`,
+  `GET /health`, Prometheus `GET /metrics` and OpenAPI docs; optional bearer key from `DECISIONSMITH_API_KEY`, body
+  and text size limits, JSON errors with a fix. See docs/serve.md.
 - **Data and RAG integrations**, each its own extra, tested offline against pinned versions: pandas
   (`df.ds.decide("text", x)`), Polars (`decide_expr`), Hugging Face datasets (`dataset.map(ds_map(x))`, and
   `"hf:<dataset>[:<split>]"` as training and evaluation data), DuckDB (`ds_decide`, `ds_confidence`, `ds_is_true`
