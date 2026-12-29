@@ -11,6 +11,15 @@ concurrency:
 
 # PyPI's trusted publisher is tied to this file name (release.yml) and the `release` environment: keep both.
 jobs:
+  # A leaked secret fails the scan, and then nothing is published.
+  scan:
+    permissions:
+      contents: read
+    uses: izam-mohammed/.github/.github/workflows/security-scan.yml@f70db1b99c495ebe9c560b0ce34bde1a385f38fb # main
+    with:
+      ecosystem: python
+      codeql-languages: '["python","actions"]'
+
   build:
     runs-on: ubuntu-latest
     timeout-minutes: 30
@@ -41,7 +50,7 @@ jobs:
           if-no-files-found: error
 
   pypi:
-    needs: build
+    needs: [build, scan]
     runs-on: ubuntu-latest
     timeout-minutes: 15
     environment:
