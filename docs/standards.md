@@ -32,11 +32,11 @@ full record.
 | Integrations | pytest per framework | `tests/integrations/pyproject.toml` | `scripts/integration.sh <name>` | that framework's tests and examples pass |
 | Lock file | uv-lock hook | `.pre-commit-config.yaml` | `uv run pre-commit run --all-files` | `uv.lock` matches `pyproject.toml` |
 | Commit message | conventional-pre-commit | `.pre-commit-config.yaml` | commit-msg hook | Conventional Commits |
-| Static analysis | CodeQL default setup | repository settings | runs on push and PR | no new alert |
+| Static analysis | CodeQL and semgrep, in the shared security scan | `.github/workflows/release.yml` | at release, on a `v*` tag | reports, does not block |
 | Supply chain posture | OpenSSF Scorecard | `.github/workflows/scorecard.yml` | weekly and on push to `main` | results published |
 | Dependency updates | Dependabot, 7-day cooldown | `.github/dependabot.yml` | weekly | PRs opened |
-| Dependency audit | none yet | | | `plans/01-quality-gates.md` |
-| Secret scan | none yet | | | `plans/01-quality-gates.md` |
+| Dependency audit | osv-scanner, in the shared security scan | `.github/workflows/release.yml` | at release, on a `v*` tag | reports, does not block |
+| Secret scan | gitleaks, in the shared security scan | `.github/workflows/release.yml` | at release, on a `v*` tag | no findings; nothing is published otherwise |
 | Build | uv | `pyproject.toml` | `uv build` | a wheel and sdist (run in `release.yml`) |
 
 ## Tests
